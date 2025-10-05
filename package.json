@@ -1,0 +1,36 @@
+{
+  "name": "inventory-tracker",
+  "version": "1.0.0",
+  "description": "Desktop inventory tracker for WhatNot items",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.yourname.inventorytracker",
+    "productName": "InventoryTracker",
+    "asar": true,
+    "files": [
+      "main.js",
+      "index.html",
+      "app.js",
+      "style.css",
+      "inventory.json",
+      "package.json",
+      "node_modules/electron/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    }
+  }
+}

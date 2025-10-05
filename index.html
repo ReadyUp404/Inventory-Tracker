@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatNot Inventory Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sidebar">
+    <div id="modeIndicator" class="add">***ADD MODE***</div>
+    <div class="error-message" id="skuError"></div>
+
+    <label for="sku">SKU#</label>
+    <input type="text" id="sku" placeholder="SKU#" autofocus>
+
+    <label for="description">Item Description</label>
+    <textarea id="description" placeholder="Item Description"></textarea>
+
+    <label for="purchaseDate">Purchase Date (MM/DD/YYYY)</label>
+    <input type="text" id="purchaseDate" placeholder="MM/DD/YYYY">
+
+    <label for="purchasePrice">Purchase Price</label>
+    <input type="number" id="purchasePrice" placeholder="0.00" step="0.01">
+
+    <label for="soldDate">Sold Date (MM/DD/YYYY)</label>
+    <input type="text" id="soldDate" placeholder="MM/DD/YYYY">
+
+    <label for="soldPrice">Sold Price</label>
+    <input type="number" id="soldPrice" placeholder="0.00" step="0.01">
+
+    <!-- Buttons for Add Mode -->
+    <div class="button-group" id="addModeButtons">
+      <button id="saveItemBtn">Save Item</button>
+      <button id="cancelAddBtn">Cancel Item</button>
+      <button id="switchToEditBtn">Switch to Edit Mode</button>
+    </div>
+
+    <!-- Buttons for Edit Mode -->
+    <div class="button-group" id="editModeButtons" style="display:none;">
+      <button id="saveChangesBtn">Save Changes</button>
+      <button id="cancelEditBtn">Cancel Edit</button>
+      <button id="addNewItemBtn">Add New Item</button>
+    </div>
+  </div>
+
+  <div class="inventory-table">
+    <div class="table-wrapper">
+      <table id="inventoryTable">
+        <thead>
+          <tr>
+            <th class="sku">SKU#</th>
+            <th class="description">Description</th>
+            <th class="purchaseDate">Purchase<br>Date</th>
+            <th class="purchasePrice">Purchase<br>Price</th>
+            <th class="soldDate">Sold<br>Date</th>
+            <th class="soldPrice">Sold<br>Price</th>
+            <th><button id="undoHeaderBtn">Undo<br>Delete</button></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="deleteModal">
+    <div id="deleteModalContent">
+      <h2>Are you sure you want to delete this row?</h2>
+      <button id="confirmDeleteBtn">Yes</button>
+      <button id="cancelDeleteBtn">No, do not delete row</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
